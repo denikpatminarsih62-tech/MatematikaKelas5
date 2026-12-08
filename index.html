@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Petualangan Matematika: Menjelajahi Luas Trapesium (Kelas V SD)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-blue: #1E88E5;
+      --dark-blue: #1565C0;
+      --light-blue: #E3F2FD;
+      --accent-yellow: #FFB300;
+      --light-yellow: #FFF8E1;
+      --success-green: #2E7D32;
+      --bright-green: #43A047;
+      --light-green: #E8F5E9;
+      --danger-red: #D32F2F;
+      --light-red: #FFEBEE;
+      --bg-color: #F4F9FD;
+      --white: #FFFFFF;
+      --text-dark: #263238;
+      --text-muted: #546E7A;
+      --border-radius: 16px;
+      --shadow: 0 6px 18px rgba(30, 136, 229, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-dark);
+      line-height: 1.6;
+      padding-bottom: 40px;
+    }
+
+    h1, h2, h3, h4, .brand-title {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Header & Navigasi */
+    header {
+      background: linear-gradient(135deg, var(--primary-blue), var(--dark-blue));
+      color: var(--white);
+      padding: 14px 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-container {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .student-badge {
+      background: rgba(255, 255, 255, 0.22);
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    /* Menu Tab Navigasi */
+    .nav-tabs {
+      max-width: 960px;
+      margin: 15px auto 0;
+      padding: 0 15px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      background: var(--white);
+      border: 2px solid var(--light-blue);
+      color: var(--dark-blue);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.95rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .tab-btn:hover {
+      background: var(--light-blue);
+    }
+
+    .tab-btn.active {
+      background: var(--accent-yellow);
+      border-color: var(--accent-yellow);
+      color: var(--text-dark);
+      box-shadow: 0 4px 10px rgba(255, 179, 0, 0.3);
+    }
+
+    /* Container Utama */
+    .container {
+      max-width: 960px;
+      margin: 20px auto;
+      padding: 0 15px;
+    }
+
+    .section-card {
+      background: var(--white);
+      border-radius: var(--border-radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .section-card.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Halaman Pembuka */
+    .welcome-hero {
+      text-align: center;
+      padding: 10px 0;
+    }
+
+    .badge-kelas {
+      display: inline-block;
+      background: var(--light-green);
+      color: var(--success-green);
+      font-weight: 800;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+
+    .welcome-hero h1 {
+      color: var(--primary-blue);
+      font-size: 2rem;
+      margin-bottom: 6px;
+    }
+
+    .welcome-hero p.subtitle {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .form-box {
+      max-width: 420px;
+      margin: 20px auto;
+      background: var(--light-blue);
+      padding: 20px;
+      border-radius: var(--border-radius);
+      text-align: left;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--dark-blue);
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid #BBDEFB;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-family: 'Nunito', sans-serif;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--primary-blue);
+    }
+
+    /* Tombol Umum */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border: none;
+      border-radius: 12px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--bright-green);
+      color: var(--white);
+      box-shadow: 0 4px 12px rgba(67, 160, 71, 0.3);
+      width: 100%;
+    }
+
+    .btn-blue {
+      background: var(--primary-blue);
+      color: var(--white);
+    }
+
+    .btn-yellow {
+      background: var(--accent-yellow);
+      color: var(--text-dark);
+    }
+
+    .btn-outline {
+      background: var(--white);
+      border: 2px solid var(--primary-blue);
+      color: var(--primary-blue);
+    }
+
+    .btn-sm {
+      padding: 9px 16px;
+      font-size: 0.9rem;
+    }
+
+    /* Integrasi Google */
+    .google-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 20px;
+      padding-top: 15px;
+      border-top: 2px dashed #E0E0E0;
+    }
+
+    /* Materi Bertahap */
+    .materi-stepper {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .step-pill {
+      padding: 8px 14px;
+      border-radius: 20px;
+      background: #ECEFF1;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      color: var(--text-muted);
+    }
+
+    .step-pill.active {
+      background: var(--primary-blue);
+      color: var(--white);
+    }
+
+    .materi-slide {
+      display: none;
+    }
+
+    .materi-slide.active {
+      display: block;
+    }
+
+    .info-box {
+      background: var(--light-yellow);
+      border-left: 5px solid var(--accent-yellow);
+      padding: 15px;
+      border-radius: 10px;
+      margin: 15px 0;
+    }
+
+    .formula-card {
+      background: linear-gradient(135deg, var(--light-blue), #BBDEFB);
+      border: 2px solid var(--primary-blue);
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+      margin: 15px 0;
+    }
+
+    .formula-text {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.6rem;
+      color: var(--dark-blue);
+      margin-bottom: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      margin: 15px 0;
+    }
+
+    .mini-card {
+      background: var(--bg-color);
+      padding: 15px;
+      border-radius: 12px;
+      border: 1px solid #CFD8DC;
+      text-align: center;
+    }
+
+    /* Visualisasi Interaktif */
+    .canvas-wrapper {
+      background: #FAFAFA;
+      border: 2px solid #E0E0E0;
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+
+    canvas {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .slider-box {
+      background: var(--light-blue);
+      padding: 14px;
+      border-radius: 12px;
+    }
+
+    .slider-box label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 800;
+      color: var(--dark-blue);
+      margin-bottom: 8px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary-blue);
+      height: 8px;
+      cursor: pointer;
+    }
+
+    .live-result {
+      background: var(--light-green);
+      border: 2px solid var(--bright-green);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      font-size: 1.15rem;
+    }
+
+    .live-result span.big-num {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.6rem;
+      color: var(--success-green);
+    }
+
+    /* Contoh Soal Interaktif */
+    .example-card {
+      border: 2px solid var(--light-blue);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .step-reveal {
+      background: var(--bg-color);
+      padding: 12px 15px;
+      border-radius: 10px;
+      margin-top: 10px;
+      border-left: 4px solid var(--primary-blue);
+      display: none;
+    }
+
+    .step-reveal.shown {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    /* Latihan & Evaluasi */
+    .quiz-item {
+      border: 2px solid #E0E0E0;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 18px;
+      background: var(--white);
+    }
+
+    .difficulty-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .diff-mudah { background: var(--light-green); color: var(--success-green); }
+    .diff-sedang { background: var(--light-yellow); color: #F57F17; }
+    .diff-sulit { background: var(--light-red); color: var(--danger-red); }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border: 2px solid #ECEFF1;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.15s;
+    }
+
+    .option-label:hover {
+      background: var(--light-blue);
+    }
+
+    .short-input {
+      padding: 10px 14px;
+      border: 2px solid #B0BEC5;
+      border-radius: 10px;
+      font-size: 1rem;
+      width: 190px;
+      margin: 10px 0;
+      display: block;
+    }
+
+    .feedback-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      display: none;
+      font-weight: 600;
+    }
+
+    .feedback-box.correct {
+      display: block;
+      background: var(--light-green);
+      color: var(--success-green);
+      border: 1px solid var(--bright-green);
+    }
+
+    .feedback-box.wrong {
+      display: block;
+      background: var(--light-red);
+      color: var(--danger-red);
+      border: 1px solid var(--danger-red);
+    }
+
+    /* Hasil Evaluasi */
+    .result-panel {
+      text-align: center;
+      background: linear-gradient(135deg, var(--light-blue), var(--light-green));
+      padding: 25px;
+      border-radius: var(--border-radius);
+      border: 3px solid var(--primary-blue);
+      display: none;
+    }
+
+    .score-circle {
+      width: 115px;
+      height: 115px;
+      border-radius: 50%;
+      background: var(--accent-yellow);
+      color: var(--text-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 15px auto;
+      font-family: 'Fredoka', sans-serif;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+    }
+
+    .score-circle .num {
+      font-size: 2.3rem;
+      line-height: 1;
+    }
+
+    .status-sync {
+      font-size: 0.9rem;
+      margin-top: 12px;
+      padding: 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    @media (max-width: 600px) {
+      .welcome-hero h1 { font-size: 1.6rem; }
+      .formula-text { font-size: 1.3rem; }
+      .section-card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-container">
+    <div class="brand-title">📐 PETUALANGAN MATEMATIKA</div>
+    <div class="student-badge" id="headerStudentInfo">Kelas V SD</div>
+  </div>
+</header>
+
+<nav class="nav-tabs" id="mainNav" style="display: none;">
+  <button class="tab-btn active" onclick="switchTab('tab-pembuka')">🏠 Beranda</button>
+  <button class="tab-btn" onclick="switchTab('tab-materi')">📘 Materi</button>
+  <button class="tab-btn" onclick="switchTab('tab-visual')">🎨 Eksplorasi Visual</button>
+  <button class="tab-btn" onclick="switchTab('tab-contoh')">💡 Contoh Soal</button>
+  <button class="tab-btn" onclick="switchTab('tab-latihan')">✏️ Latihan (10)</button>
+  <button class="tab-btn" onclick="switchTab('tab-evaluasi')">🏆 Evaluasi Akhir</button>
+</nav>
+
+<div class="container">
+
+  <!-- A. HALAMAN PEMBUKA -->
+  <section id="tab-pembuka" class="section-card active">
+    <div class="welcome-hero">
+      <span class="badge-kelas">MATEMATIKA KELAS V SD</span>
+      <h1>PETUALANGAN MATEMATIKA</h1>
+      <p class="subtitle">Menjelajahi Luas Trapesium</p>
+
+      <svg width="260" height="130" viewBox="0 0 260 130" style="margin: 0 auto 10px;">
+        <polygon points="65,20 195,20 235,105 25,105" fill="#FFB300" stroke="#1565C0" stroke-width="4" stroke-linejoin="round"/>
+        <line x1="65" y1="20" x2="65" y2="105" stroke="#D32F2F" stroke-width="3" stroke-dasharray="5,5"/>
+        <rect x="65" y="93" width="12" height="12" fill="none" stroke="#D32F2F" stroke-width="2"/>
+        <text x="130" y="14" text-anchor="middle" font-family="Fredoka" font-size="14" fill="#1565C0">Sisi Atas (a)</text>
+        <text x="130" y="124" text-anchor="middle" font-family="Fredoka" font-size="14" fill="#1565C0">Sisi Bawah (b)</text>
+        <text x="73" y="68" font-family="Fredoka" font-size="14" fill="#D32F2F">t</text>
+      </svg>
+
+      <div class="form-box">
+        <div class="form-group">
+          <label for="inputNama">Nama Lengkap Peserta Didik:</label>
+          <input type="text" id="inputNama" placeholder="Contoh: Budi Santoso" required>
+        </div>
+        <div class="form-group">
+          <label for="inputKelas">Kelas:</label>
+          <input type="text" id="inputKelas" placeholder="Contoh: V-A" value="V">
+        </div>
+        <button class="btn btn-primary" onclick="mulaiBelajar()">🚀 Mulai Belajar</button>
+      </div>
+
+      <div class="google-links">
+        <a id="btnGoogleDocs" href="#" target="_blank" class="btn btn-outline btn-sm">📄 Buka Materi Google Docs</a>
+        <button onclick="bukaSpreadsheetGuru()" class="btn btn-yellow btn-sm">📊 Lihat Hasil Belajar (Guru)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- B. MENU MATERI -->
+  <section id="tab-materi" class="section-card">
+    <h2>📘 Materi Belajar: Trapesium</h2>
+    <p style="color: var(--text-muted); margin-bottom: 12px;">Klik setiap tahapan di bawah ini untuk mempelajari trapesium secara bertahap!</p>
+
+    <div class="materi-stepper">
+      <button class="step-pill active" onclick="showMateri(0)">1. Pengertian</button>
+      <button class="step-pill" onclick="showMateri(1)">2. Jenis-Jenis</button>
+      <button class="step-pill" onclick="showMateri(2)">3. Unsur-Unsur</button>
+      <button class="step-pill" onclick="showMateri(3)">4. Konsep Luas</button>
+      <button class="step-pill" onclick="showMateri(4)">5. Rumus Luas</button>
+      <button class="step-pill" onclick="showMateri(5)">6. Penerapan Nyata</button>
+    </div>
+
+    <div class="materi-slide active" id="materi-0">
+      <h3>1. Apa itu Trapesium?</h3>
+      <p><strong>Trapesium</strong> adalah bangun datar segi empat yang memiliki <strong>tepat sepasang sisi yang berhadapan sejajar</strong> (tidak akan pernah bertemu jika diperpanjang).</p>
+      <div class="info-box">
+        💡 <strong>Ingat ya!</strong> Trapesium memiliki 4 sisi dan 4 sudut, tetapi hanya <strong>2 sisi</strong> saja yang sejajar, sedangkan 2 sisi lainnya tidak sejajar.
+      </div>
+    </div>
+
+    <div class="materi-slide" id="materi-1">
+      <h3>2. Jenis-Jenis Trapesium</h3>
+      <div class="grid-3">
+        <div class="mini-card">
+          <svg width="140" height="80" viewBox="0 0 140 80">
+            <polygon points="40,15 100,15 125,65 15,65" fill="#E3F2FD" stroke="#1E88E5" stroke-width="3"/>
+          </svg>
+          <h4>Trapesium Sama Kaki</h4>
+          <p style="font-size:0.9rem;">Kedua sisi miringnya memiliki panjang yang sama.</p>
+        </div>
+        <div class="mini-card">
+          <svg width="140" height="80" viewBox="0 0 140 80">
+            <polygon points="25,15 90,15 125,65 25,65" fill="#E8F5E9" stroke="#2E7D32" stroke-width="3"/>
+            <rect x="25" y="55" width="10" height="10" fill="none" stroke="#2E7D32" stroke-width="2"/>
+          </svg>
+          <h4>Trapesium Siku-Siku</h4>
+          <p style="font-size:0.9rem;">Memiliki dua sudut siku-siku (90°). Sisi tegaknya sekaligus menjadi tinggi.</p>
+        </div>
+        <div class="mini-card">
+          <svg width="140" height="80" viewBox="0 0 140 80">
+            <polygon points="30,15 85,15 130,65 10,65" fill="#FFF8E1" stroke="#FFB300" stroke-width="3"/>
+          </svg>
+          <h4>Trapesium Sembarang</h4>
+          <p style="font-size:0.9rem;">Keempat sisinya memiliki panjang yang berbeda-beda.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="materi-slide" id="materi-2">
+      <h3>3. Unsur-Unsur Trapesium</h3>
+      <div style="text-align:center; margin: 10px 0;">
+        <svg width="300" height="150" viewBox="0 0 300 150">
+          <polygon points="75,25 215,25 265,125 35,125" fill="#E3F2FD" stroke="#1565C0" stroke-width="3"/>
+          <line x1="75" y1="25" x2="75" y2="125" stroke="#D32F2F" stroke-width="3" stroke-dasharray="5,5"/>
+          <rect x="75" y="113" width="12" height="12" fill="none" stroke="#D32F2F" stroke-width="2"/>
+          <text x="145" y="18" text-anchor="middle" font-weight="bold" fill="#1565C0">Sisi Sejajar Atas (a)</text>
+          <text x="150" y="143" text-anchor="middle" font-weight="bold" fill="#1565C0">Sisi Sejajar Bawah (b)</text>
+          <text x="82" y="80" font-weight="bold" fill="#D32F2F">Tinggi (t)</text>
+          <text x="242" y="75" font-weight="bold" fill="#2E7D32">Sisi Miring</text>
+        </svg>
+      </div>
+      <ul style="padding-left: 20px;">
+        <li><strong>Sisi Sejajar (a dan b):</strong> Dua sisi yang arahnya sejajar (biasanya sisi atas dan sisi bawah).</li>
+        <li><strong>Tinggi Trapesium (t):</strong> Jarak tegak lurus antara dua sisi yang sejajar.</li>
+        <li><strong>Sisi Miring:</strong> Dua sisi lain yang menghubungkan sisi sejajar (bukan tinggi, kecuali pada sisi tegak trapesium siku-siku).</li>
+      </ul>
+    </div>
+
+    <div class="materi-slide" id="materi-3">
+      <h3>4. Bagaimana Menemukan Konsep Luas Trapesium?</h3>
+      <p>Bayangkan kita memiliki <strong>dua buah trapesium yang sama persis</strong>. Jika trapesium kedua diputar terbalik lalu digabungkan dengan trapesium pertama, keduanya akan membentuk bangun <strong>Jajargenjang</strong>!</p>
+      <div class="info-box">
+        <p>🔹 Alas jajargenjang gabungan = <strong>(a + b)</strong></p>
+        <p>🔹 Tinggi jajargenjang = <strong>t</strong></p>
+        <p>🔹 Luas jajargenjang = <strong>(a + b) × t</strong></p>
+        <p>Karena trapesium hanya <strong>setengah</strong> dari jajargenjang gabungan tersebut, maka luas 1 trapesium adalah setengahnya!</p>
+      </div>
+      <button class="btn btn-blue btn-sm" onclick="switchTab('tab-visual')">🎨 Coba Animasi Gabungan di Eksplorasi Visual →</button>
+    </div>
+
+    <div class="materi-slide" id="materi-4">
+      <h3>5. Rumus Luas Trapesium</h3>
+      <div class="formula-card">
+        <div class="formula-text">L = ½ × (a + b) × t</div>
+        <p><strong>Keterangan:</strong><br>
+        <strong>L</strong> = Luas trapesium<br>
+        <strong>a</strong> = Panjang sisi sejajar pertama<br>
+        <strong>b</strong> = Panjang sisi sejajar kedua<br>
+        <strong>t</strong> = Tinggi trapesium</p>
+      </div>
+      <div class="info-box">
+        ⚠️ <strong>Tips Menghitung Cepat:</strong> Jumlahkan dulu sisi sejajarnya <strong>(a + b)</strong> di dalam kurung, baru dikalikan <strong>t</strong> dan dibagi <strong>2</strong>!
+      </div>
+    </div>
+
+    <div class="materi-slide" id="materi-5">
+      <h3>6. Penerapan Luas Trapesium dalam Kehidupan Sehari-hari</h3>
+      <p>Konsep luas trapesium sering digunakan untuk menghitung:</p>
+      <div class="grid-3">
+        <div class="mini-card">🏡 <strong>Lahan & Kebun</strong><br>Menghitung luas tanah, sawah, atau kebun sayur berbentuk trapesium.</div>
+        <div class="mini-card">🏠 <strong>Atap & Dinding</strong><br>Menghitung kebutuhan genteng atap rumah atau cat dinding tangga.</div>
+        <div class="mini-card">👜 <strong>Benda Sehari-hari</strong><br>Permukaan meja belajar kelompok, pot bunga, hingga kerajinan kertas.</div>
+      </div>
+      <div style="margin-top: 15px; text-align: right;">
+        <button class="btn btn-primary" onclick="switchTab('tab-visual')">Lanjut ke Eksplorasi Visual ➡️</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- C. VISUALISASI INTERAKTIF -->
+  <section id="tab-visual" class="section-card">
+    <h2>🎨 Eksplorasi Visual Trapesium</h2>
+    <p style="color: var(--text-muted); margin-bottom: 15px;">Ubah panjang sisi sejajar dan tinggi trapesium menggunakan penggeser di bawah ini, lalu amati luasnya yang berubah otomatis!</p>
+
+    <div class="canvas-wrapper">
+      <canvas id="trapCanvas" width="760" height="300"></canvas>
+      <div style="margin-top: 8px;">
+        <button class="btn btn-yellow btn-sm" id="btnToggleAnim" onclick="toggleDecomposeAnim()">✨ Tampilkan Animasi Gabungan Jajargenjang</button>
+      </div>
+    </div>
+
+    <div class="controls-grid">
+      <div class="slider-box">
+        <label>Sisi Sejajar Atas (a): <span id="valA">8 cm</span></label>
+        <input type="range" id="rangeA" min="4" max="16" value="8" oninput="updateVisual()">
+      </div>
+      <div class="slider-box">
+        <label>Sisi Sejajar Bawah (b): <span id="valB">14 cm</span></label>
+        <input type="range" id="rangeB" min="6" max="22" value="14" oninput="updateVisual()">
+      </div>
+      <div class="slider-box">
+        <label>Tinggi Trapesium (t): <span id="valT">6 cm</span></label>
+        <input type="range" id="rangeT" min="3" max="12" value="6" oninput="updateVisual()">
+      </div>
+    </div>
+
+    <div class="live-result" id="liveFormulaBox">
+      L = ½ × (8 + 14) × 6 = ½ × 22 × 6 = <span class="big-num">66 cm²</span>
+    </div>
+  </section>
+
+  <!-- D. CONTOH SOAL INTERAKTIF -->
+  <section id="tab-contoh" class="section-card">
+    <h2>💡 Contoh Soal & Penyelesaian Bertahap</h2>
+    <p style="color: var(--text-muted); margin-bottom: 15px;">Klik tombol langkah pada setiap contoh soal untuk memahami alur berpikirnya!</p>
+    <div id="contohContainer"></div>
+  </section>
+
+  <!-- E. LATIHAN SOAL (10 SOAL) -->
+  <section id="tab-latihan" class="section-card">
+    <h2>✏️ Latihan Soal Mandiri (10 Soal)</h2>
+    <p style="color: var(--text-muted); margin-bottom: 15px;">Selesaikan 10 soal latihan (3 Mudah, 4 Sedang, 3 Menantang). Klik <strong>Periksa Jawaban</strong> untuk melihat hasil dan pembahasannya!</p>
+    <div id="latihanContainer"></div>
+  </section>
+
+  <!-- F. EVALUASI AKHIR (10 SOAL CERITA) -->
+  <section id="tab-evaluasi" class="section-card">
+    <h2>🏆 Evaluasi Akhir: Soal Cerita Luas Trapesium</h2>
+    <p style="color: var(--text-muted); margin-bottom: 15px;">Kerjakan 10 soal cerita berikut dengan teliti! Setiap jawaban benar mendapat <strong>10 poin</strong> (Nilai Maksimal 100).</p>
+
+    <div id="evaluasiFormArea">
+      <div id="evaluasiContainer"></div>
+      <button class="btn btn-primary" onclick="selesaikanEvaluasi()">✅ Selesai & Lihat Nilai Akhir</button>
+    </div>
+
+    <div class="result-panel" id="evaluasiResultPanel">
+      <h3>🎉 Hasil Evaluasi Belajar</h3>
+      <p id="resNamaKelas" style="font-weight: 800; font-size: 1.1rem; color: var(--dark-blue); margin-top: 6px;"></p>
+      
+      <div class="score-circle">
+        <span style="font-size: 0.8rem;">NILAI</span>
+        <span class="num" id="resNilai">0</span>
+      </div>
+
+      <p id="resKategori" style="font-family: 'Fredoka'; font-size: 1.4rem; color: var(--success-green);"></p>
+      <p id="resStatistik" style="margin: 8px 0; font-weight: 700;"></p>
+      <p id="resMotivasi" style="background: var(--white); padding: 12px; border-radius: 10px; margin: 12px auto; max-width: 500px;"></p>
+
+      <div class="status-sync" id="syncStatusText">⏳ Menyimpan hasil ke catatan guru...</div>
+
+      <div style="margin-top: 18px;">
+        <button class="btn btn-blue" onclick="ulangiEvaluasi()">🔄 Ulangi Evaluasi</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  // =========================================================================
+  // KONFIGURASI INTEGRASI GOOGLE (DAPAT DIGANTI OLEH GURU)
+  // =========================================================================
+  const CONFIG = {
+    GOOGLE_DOCS_URL: "https://docs.google.com/document/d/GANTI_DENGAN_ID_GOOGLE_DOCS_ANDA/edit",
+    GOOGLE_SHEET_URL: "https://docs.google.com/spreadsheets/d/GANTI_DENGAN_ID_SPREADSHEET_ANDA/edit",
+    APPS_SCRIPT_WEB_APP_URL: "https://script.google.com/macros/s/GANTI_DENGAN_ID_DEPLOYMENT_WEB_APP_ANDA/exec",
+    PIN_GURU: "12345"
+  };
+
+  document.getElementById("btnGoogleDocs").href = CONFIG.GOOGLE_DOCS_URL;
+
+  let siswa = {
+    nama: "",
+    kelas: ""
+  };
+
+  // =========================================================================
+  // NAVIGASI & HALAMAN PEMBUKA
+  // =========================================================================
+  function mulaiBelajar() {
+    const namaInput = document.getElementById("inputNama").value.trim();
+    const kelasInput = document.getElementById("inputKelas").value.trim();
+
+    if (!namaInput) {
+      alert("Halo! Silakan isi nama lengkapmu terlebih dahulu ya 😊");
+      document.getElementById("inputNama").focus();
+      return;
+    }
+
+    siswa.nama = namaInput;
+    siswa.kelas = kelasInput || "V SD";
+
+    document.getElementById("headerStudentInfo").textContent = `👦 ${siswa.nama} (${siswa.kelas})`;
+    document.getElementById("mainNav").style.display = "flex";
+    switchTab("tab-materi");
+  }
+
+  function switchTab(tabId) {
+    document.querySelectorAll(".section-card").forEach(sec => sec.classList.remove("active"));
+    document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.remove("active"));
+
+    document.getElementById(tabId).classList.add("active");
+    const activeBtn = Array.from(document.querySelectorAll(".tab-btn")).find(b => b.getAttribute("onclick").includes(tabId));
+    if (activeBtn) activeBtn.classList.add("active");
+
+    if (tabId === "tab-visual") {
+      updateVisual();
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function bukaSpreadsheetGuru() {
+    const pin = prompt("Khusus Guru! Masukkan PIN Guru untuk membuka Google Spreadsheet hasil belajar:");
+    if (pin === CONFIG.PIN_GURU) {
+      window.open(CONFIG.GOOGLE_SHEET_URL, "_blank");
+    } else if (pin !== null) {
+      alert("PIN salah! Akses daftar nilai seluruh kelas hanya untuk guru.");
+    }
+  }
+
+  // =========================================================================
+  // B. MATERI BERTAHAP
+  // =========================================================================
+  function showMateri(index) {
+    document.querySelectorAll(".materi-slide").forEach((s, i) => {
+      s.classList.toggle("active", i === index);
+    });
+    document.querySelectorAll(".step-pill").forEach((p, i) => {
+      p.classList.toggle("active", i === index);
+    });
+  }
+
+  // =========================================================================
+  // C. VISUALISASI INTERAKTIF & ANIMASI JAJARGENJANG
+  // =========================================================================
+  let showAnimation = false;
+  let animProgress = 0;
+  let animFrameId = null;
+
+  function toggleDecomposeAnim() {
+    showAnimation = !showAnimation;
+    const btn = document.getElementById("btnToggleAnim");
+    if (showAnimation) {
+      btn.textContent = "🔙 Kembali ke Trapesium Tunggal";
+      animateStep();
+    } else {
+      btn.textContent = "✨ Tampilkan Animasi Gabungan Jajargenjang";
+      cancelAnimationFrame(animFrameId);
+      animProgress = 0;
+      updateVisual();
+    }
+  }
+
+  function animateStep() {
+    if (showAnimation && animProgress < 1) {
+      animProgress = Math.min(1, animProgress + 0.04);
+      updateVisual();
+      animFrameId = requestAnimationFrame(animateStep);
+    } else {
+      updateVisual();
+    }
+  }
+
+  function updateVisual() {
+    const a = parseInt(document.getElementById("rangeA").value);
+    const b = parseInt(document.getElementById("rangeB").value);
+    const t = parseInt(document.getElementById("rangeT").value);
+
+    document.getElementById("valA").textContent = `${a} cm`;
+    document.getElementById("valB").textContent = `${b} cm`;
+    document.getElementById("valT").textContent = `${t} cm`;
+
+    const luas = 0.5 * (a + b) * t;
+    document.getElementById("liveFormulaBox").innerHTML = `
+      L = ½ × (${a} + ${b}) × ${t} = ½ × ${a + b} × ${t} = <span class="big-num">${luas} cm²</span>
+    `;
+
+    drawTrapezoidCanvas(a, b, t, animProgress);
+  }
+
+  function drawTrapezoidCanvas(a, b, t, progress) {
+    const canvas = document.getElementById("trapCanvas");
+    const ctx = canvas.getContext("2d");
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    const scale = 16;
+    const wA = a * scale;
+    const wB = b * scale;
+    const h = t * scale;
+
+    const startX = progress > 0 ? 110 : (canvas.width - Math.max(wA, wB)) / 2;
+    const startY = (canvas.height - h) / 2;
+    const offsetTop = (wB - wA) / 2;
+
+    const p1 = { x: startX + offsetTop, y: startY };
+    const p2 = { x: startX + offsetTop + wA, y: startY };
+    const p3 = { x: startX + wB, y: startY + h };
+    const p4 = { x: startX, y: startY + h };
+
+    ctx.fillStyle = "#FFD54F";
+    ctx.strokeStyle = "#1565C0";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(p1.x, p1.y);
+    ctx.lineTo(p2.x, p2.y);
+    ctx.lineTo(p3.x, p3.y);
+    ctx.lineTo(p4.x, p4.y);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.strokeStyle = "#D32F2F";
+    ctx.setLineDash([5, 5]);
+    ctx.beginPath();
+    ctx.moveTo(p1.x, p1.y);
+    ctx.lineTo(p1.x, p4.y);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = "#1565C0";
+    ctx.font = "bold 15px Nunito";
+    ctx.textAlign = "center";
+    ctx.fillText(`a = ${a} cm`, (p1.x + p2.x) / 2, p1.y - 10);
+    ctx.fillText(`b = ${b} cm`, (p4.x + p3.x) / 2, p4.y + 20);
+
+    ctx.fillStyle = "#D32F2F";
+    ctx.textAlign = "left";
+    ctx.fillText(`t = ${t} cm`, p1.x + 6, startY + h / 2);
+
+    if (progress > 0) {
+      const shiftX = progress * 14;
+      const q1 = { x: p2.x + shiftX, y: startY };
+      const q2 = { x: p2.x + wB + shiftX, y: startY };
+      const q3 = { x: p3.x + wA + shiftX, y: startY + h };
+      const q4 = { x: p3.x + shiftX, y: startY + h };
+
+      ctx.globalAlpha = progress * 0.85;
+      ctx.fillStyle = "#81C784";
+      ctx.strokeStyle = "#2E7D32";
+      ctx.beginPath();
+      ctx.moveTo(q1.x, q1.y);
+      ctx.lineTo(q2.x, q2.y);
+      ctx.lineTo(q3.x, q3.y);
+      ctx.lineTo(q4.x, q4.y);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#1B5E20";
+      ctx.textAlign = "center";
+      ctx.fillText(`b = ${b} cm`, (q1.x + q2.x) / 2, q1.y - 10);
+      ctx.fillText(`a = ${a} cm`, (q4.x + q3.x) / 2, q4.y + 20);
+      ctx.fillText("2 Trapesium = 1 Jajargenjang (Alas = a + b)", canvas.width / 2, canvas.height - 12);
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  // =========================================================================
+  // D. CONTOH SOAL INTERAKTIF (3 SOAL BERTAHAP)
+  // =========================================================================
+  const contohData = [
+    {
+      judul: "Contoh Soal 1: Kebun Sayur Pak Budi",
+      soal: "Pak Budi memiliki kebun sayur berbentuk trapesium. Panjang sisi sejajar kebun tersebut adalah 10 m dan 14 m. Jika jarak antara kedua sisi sejajar (tinggi) adalah 8 m, berapakah luas kebun sayur Pak Budi?",
+      diketahui: "Sisi sejajar atas (a) = 10 m, sisi sejajar bawah (b) = 14 m, tinggi (t) = 8 m.",
+      ditanyakan: "Berapa luas kebun sayur Pak Budi (L)?",
+      strategi: "Gunakan rumus luas trapesium: L = ½ × (a + b) × t. Jumlahkan dulu sisi sejajarnya, lalu kalikan tinggi dan bagi 2.",
+      perhitungan: "L = ½ × (10 + 14) × 8<br>L = ½ × 24 × 8<br>L = 12 × 8 = 96",
+      jawaban: "Jadi, luas kebun sayur Pak Budi adalah 96 m²."
+    },
+    {
+      judul: "Contoh Soal 2: Papan Meja Kelompok",
+      soal: "Permukaan sebuah meja belajar kelompok berbentuk trapesium sama kaki dengan sisi sejajar masing-masing 60 cm dan 100 cm. Jika tinggi meja 50 cm, hitunglah luas permukaan meja tersebut!",
+      diketahui: "a = 60 cm, b = 100 cm, dan tinggi (t) = 50 cm.",
+      ditanyakan: "Luas permukaan meja berbentuk trapesium (L).",
+      strategi: "Substitusikan nilai a, b, dan t ke dalam rumus L = ½ × (a + b) × t.",
+      perhitungan: "L = ½ × (60 + 100) × 50<br>L = ½ × 160 × 50<br>L = 80 × 50 = 4.000",
+      jawaban: "Jadi, luas permukaan meja tersebut adalah 4.000 cm²."
+    },
+    {
+      judul: "Contoh Soal 3: Hiasan Dinding Kelas (Menentukan Unsur Penting)",
+      soal: "Sebuah hiasan dinding berbentuk trapesium siku-siku memiliki sisi sejajar 12 cm dan 18 cm. Panjang sisi tegaknya 8 cm dan panjang sisi miringnya 10 cm. Berapakah luas hiasan dinding tersebut?",
+      diketahui: "a = 12 cm, b = 18 cm, tinggi (sisi tegak, t) = 8 cm. (Catatan: sisi miring 10 cm tidak dipakai untuk menghitung luas).",
+      ditanyakan: "Luas hiasan dinding (L).",
+      strategi: "Pada trapesium siku-siku, tinggi trapesium adalah sisi tegaknya (8 cm), bukan sisi miringnya. Masukkan ke rumus L = ½ × (a + b) × t.",
+      perhitungan: "L = ½ × (12 + 18) × 8<br>L = ½ × 30 × 8<br>L = 15 × 8 = 120",
+      jawaban: "Jadi, luas hiasan dinding tersebut adalah 120 cm²."
+    }
+  ];
+
+  function renderContohSoal() {
+    const container = document.getElementById("contohContainer");
+    container.innerHTML = contohData.map((item, idx) => `
+      <div class="example-card">
+        <h3 style="color: var(--primary-blue);">${item.judul}</h3>
+        <p style="margin: 10px 0; font-weight: 600;">${item.soal}</p>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;">
+          <button class="btn btn-outline btn-sm" onclick="revealStep(${idx}, 1)">1. Diketahui</button>
+          <button class="btn btn-outline btn-sm" onclick="revealStep(${idx}, 2)">2. Ditanyakan</button>
+          <button class="btn btn-outline btn-sm" onclick="revealStep(${idx}, 3)">3. Strategi</button>
+          <button class="btn btn-outline btn-sm" onclick="revealStep(${idx}, 4)">4. Perhitungan</button>
+          <button class="btn btn-blue btn-sm" onclick="revealStep(${idx}, 5)">5. Jawaban Akhir</button>
+        </div>
+        <div class="step-reveal" id="ex-${idx}-1"><strong>📌 Diketahui:</strong> ${item.diketahui}</div>
+        <div class="step-reveal" id="ex-${idx}-2"><strong>❓ Ditanyakan:</strong> ${item.ditanyakan}</div>
+        <div class="step-reveal" id="ex-${idx}-3"><strong>🧭 Strategi:</strong> ${item.strategi}</div>
+        <div class="step-reveal" id="ex-${idx}-4"><strong>🧮 Perhitungan:</strong><br>${item.perhitungan}</div>
+        <div class="step-reveal" id="ex-${idx}-5" style="border-left-color: var(--bright-green); background: var(--light-green);"><strong>✅ Jawaban Akhir:</strong> ${item.jawaban}</div>
+      </div>
+    `).join("");
+  }
+
+  function revealStep(exIdx, stepNum) {
+    document.getElementById(`ex-${exIdx}-${stepNum}`).classList.add("shown");
+  }
+
+  // =========================================================================
+  // E. LATIHAN SOAL INTERAKTIF (10 SOAL: 3 MUDAH, 4 SEDANG, 3 MENANTANG)
+  // =========================================================================
+  const latihanData = [
+    {
+      level: "Mudah", tipe: "pg",
+      tanya: "1. Sebuah trapesium memiliki sisi sejajar 6 cm dan 10 cm, serta tinggi 4 cm. Berapakah luas trapesium tersebut?",
+      opsi: ["24 cm²", "32 cm²", "40 cm²", "64 cm²"],
+      kunci: "32 cm²",
+      bahas: "L = ½ × (6 + 10) × 4 = ½ × 16 × 4 = 8 × 4 = 32 cm²."
+    },
+    {
+      level: "Mudah", tipe: "pg",
+      tanya: "2. Taman mini di depan kelas berbentuk trapesium dengan panjang sisi sejajar 5 m dan 7 m. Jika tingginya 4 m, luas taman tersebut adalah ....",
+      opsi: ["16 m²", "20 m²", "24 m²", "48 m²"],
+      kunci: "24 m²",
+      bahas: "L = ½ × (5 + 7) × 4 = ½ × 12 × 4 = 6 × 4 = 24 m²."
+    },
+    {
+      level: "Mudah", tipe: "isian",
+      tanya: "3. Sebuah papan nama kayu berbentuk trapesium memiliki sisi sejajar 12 cm dan 18 cm. Jika tingginya 10 cm, luas papan nama tersebut adalah ... cm² (tulis angkanya saja).",
+      kunci: "150",
+      bahas: "L = ½ × (12 + 18) × 10 = ½ × 30 × 10 = 15 × 10 = 150 cm²."
+    },
+    {
+      level: "Sedang", tipe: "pg",
+      tanya: "4. Kebun jagung kakek berbentuk trapesium dengan sisi sejajar 15 m dan 25 m. Jika tinggi kebun 12 m, berapakah luas kebun jagung kakek?",
+      opsi: ["200 m²", "240 m²", "300 m²", "480 m²"],
+      kunci: "240 m²",
+      bahas: "L = ½ × (15 + 25) × 12 = ½ × 40 × 12 = 20 × 12 = 240 m²."
+    },
+    {
+      level: "Sedang", tipe: "isian",
+      tanya: "5. Kaca jendela samping rumah berbentuk trapesium siku-siku dengan sisi sejajar 40 cm dan 60 cm. Jika tinggi kaca 50 cm, luas kaca tersebut adalah ... cm² (tulis angkanya saja).",
+      kunci: "2500",
+      bahas: "L = ½ × (40 + 60) × 50 = ½ × 100 × 50 = 50 × 50 = 2.500 cm²."
+    },
+    {
+      level: "Sedang", tipe: "pg",
+      tanya: "6. Sebuah lahan parkir sekolah berbentuk trapesium siku-siku. Sisi sejajarnya 14 m dan 20 m, sisi tegaknya 10 m, dan sisi miringnya 12 m. Luas lahan parkir tersebut adalah ....",
+      opsi: ["170 m²", "204 m²", "240 m²", "340 m²"],
+      kunci: "170 m²",
+      bahas: "Tinggi trapesium siku-siku adalah sisi tegaknya = 10 m (sisi miring 12 m tidak digunakan). L = ½ × (14 + 20) × 10 = ½ × 34 × 10 = 170 m²."
+    },
+    {
+      level: "Sedang", tipe: "isian",
+      tanya: "7. Sisi atap pendopo berbentuk trapesium memiliki panjang sisi atas 8 m, sisi bawah 16 m, dan tinggi 5 m. Luas sisi atap tersebut adalah ... m² (tulis angkanya saja).",
+      kunci: "60",
+      bahas: "L = ½ × (8 + 16) × 5 = ½ × 24 × 5 = 12 × 5 = 60 m²."
+    },
+    {
+      level: "Menantang", tipe: "pg",
+      tanya: "8. Sebuah taman sekolah berbentuk trapesium memiliki luas 120 m². Jika panjang sisi-sisi sejajarnya adalah 10 m dan 14 m, berapakah tinggi taman tersebut?",
+      opsi: ["8 m", "10 m", "12 m", "15 m"],
+      kunci: "10 m",
+      bahas: "L = ½ × (a + b) × t → 120 = ½ × (10 + 14) × t → 120 = 12 × t → t = 120 ÷ 12 = 10 m."
+    },
+    {
+      level: "Menantang", tipe: "isian",
+      tanya: "9. Sebuah kolam ikan berbentuk trapesium memiliki luas 90 m² dan tinggi 6 m. Jika panjang salah satu sisi sejajarnya 12 m, maka panjang sisi sejajar yang lain adalah ... m (tulis angkanya saja).",
+      kunci: "18",
+      bahas: "90 = ½ × (12 + b) × 6 → 90 = 3 × (12 + b) → 12 + b = 90 ÷ 3 = 30 → b = 30 - 12 = 18 m."
+    },
+    {
+      level: "Menantang", tipe: "pg",
+      tanya: "10. Ibu membuat 2 buah taplak meja kecil berbentuk trapesium yang sama persis. Masing-masing berukuran sisi sejajar 30 cm dan 50 cm, serta tinggi 25 cm. Berapakah luas kain seluruhnya yang dibutuhkan Ibu?",
+      opsi: ["1.000 cm²", "1.500 cm²", "2.000 cm²", "2.500 cm²"],
+      kunci: "2.000 cm²",
+      bahas: "Luas 1 taplak = ½ × (30 + 50) × 25 = ½ × 80 × 25 = 1.000 cm². Karena ada 2 taplak, total luas = 2 × 1.000 = 2.000 cm²."
+    }
+  ];
+
+  function renderLatihan() {
+    const container = document.getElementById("latihanContainer");
+    container.innerHTML = latihanData.map((item, idx) => {
+      const badgeClass = item.level === "Mudah" ? "diff-mudah" : (item.level === "Sedang" ? "diff-sedang" : "diff-sulit");
+      let inputHTML = "";
+      if (item.tipe === "pg") {
+        inputHTML = `<div class="options-list">` + item.opsi.map(opt => `
+          <label class="option-label">
+            <input type="radio" name="lat-${idx}" value="${opt}"> ${opt}
+          </label>
+        `).join("") + `</div>`;
+      } else {
+        inputHTML = `<input type="text" class="short-input" id="lat-input-${idx}" placeholder="Ketik jawaban...">`;
+      }
+
+      return `
+        <div class="quiz-item">
+          <span class="difficulty-badge ${badgeClass}">Tingkat: ${item.level}</span>
+          <p style="font-weight: 700;">${item.tanya}</p>
+          ${inputHTML}
+          <button class="btn btn-blue btn-sm" onclick="periksaLatihan(${idx})">Periksa Jawaban</button>
+          <div class="feedback-box" id="lat-fb-${idx}"></div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function periksaLatihan(idx) {
+    const item = latihanData[idx];
+    let userAns = "";
+    if (item.tipe === "pg") {
+      const selected = document.querySelector(`input[name="lat-${idx}"]:checked`);
+      if (!selected) { alert("Pilih salah satu jawaban dulu ya!"); return; }
+      userAns = selected.value;
+    } else {
+      userAns = document.getElementById(`lat-input-${idx}`).value.trim().replace(/\./g, "");
+      if (!userAns) { alert("Isi jawabanmu terlebih dahulu ya!"); return; }
+    }
+
+    const fb = document.getElementById(`lat-fb-${idx}`);
+    if (userAns.toLowerCase() === item.kunci.toLowerCase()) {
+      fb.className = "feedback-box correct";
+      fb.innerHTML = `🎉 <strong>Benar! Hebat sekali!</strong><br>Pembahasan: ${item.bahas}`;
+    } else {
+      fb.className = "feedback-box wrong";
+      fb.innerHTML = `❌ <strong>Kurang tepat, ayo pelajari pembahasannya!</strong><br>Jawaban yang benar: <strong>${item.kunci}</strong>.<br>Pembahasan: ${item.bahas}`;
+    }
+  }
+
+  // =========================================================================
+  // F. EVALUASI AKHIR (10 SOAL CERITA KONTEKSTUAL BERBEDA)
+  // =========================================================================
+  const evaluasiData = [
+    {
+      tanya: "1. Pak Rahman memiliki sawah berbentuk trapesium dengan panjang sisi sejajar 22 m dan 28 m. Jika jarak antara kedua sisi sejajar tersebut 16 m, berapakah luas sawah Pak Rahman?",
+      opsi: ["360 m²", "400 m²", "440 m²", "800 m²"],
+      kunci: "400 m²"
+    },
+    {
+      tanya: "2. Sebuah panggung pentas seni sekolah berbentuk trapesium sama kaki. Panjang sisi depan panggung 12 m, sisi belakang 8 m, dan kedalaman (tinggi) panggung 5 m. Luas panggung tersebut adalah ....",
+      opsi: ["40 m²", "50 m²", "60 m²", "100 m²"],
+      kunci: "50 m²"
+    },
+    {
+      tanya: "3. Paman membuat layang-layang hias yang bagian ekornya berbentuk trapesium. Sisi sejajar ekor tersebut 14 cm dan 26 cm, sedangkan tingginya 15 cm. Berapakah luas bagian ekor layang-layang tersebut?",
+      opsi: ["250 cm²", "300 cm²", "350 cm²", "600 cm²"],
+      kunci: "300 cm²"
+    },
+    {
+      tanya: "4. Sebuah taman bunga berbentuk trapesium siku-siku memiliki sisi sejajar 9 m dan 15 m. Panjang sisi tegaknya 8 m dan sisi miringnya 10 m. Jika seluruh taman akan ditanami rumput gajah, luas rumput yang dibutuhkan adalah ....",
+      opsi: ["96 m²", "108 m²", "120 m²", "192 m²"],
+      kunci: "96 m²"
+    },
+    {
+      tanya: "5. Sebidang tanah berbentuk trapesium memiliki sisi sejajar 18 m dan 22 m dengan tinggi 10 m. Jika harga tanah per m² adalah Rp500.000, berapakah harga seluruh tanah tersebut?",
+      opsi: ["Rp50.000.000", "Rp100.000.000", "Rp150.000.000", "Rp200.000.000"],
+      kunci: "Rp100.000.000"
+    },
+    {
+      tanya: "6. Dinding samping tangga rumah berbentuk trapesium dengan sisi sejajar 2 m dan 4 m serta lebar (tinggi) 3 m. Jika 1 kaleng cat cukup untuk mengecat luas 9 m², berapa kaleng cat yang dibutuhkan?",
+      opsi: ["1 kaleng", "2 kaleng", "3 kaleng", "4 kaleng"],
+      kunci: "1 kaleng"
+    },
+    {
+      tanya: "7. Sebuah kolam renang anak berbentuk trapesium memiliki luas 84 m². Jika panjang kedua sisi sejajarnya adalah 10 m dan 18 m, berapakah lebar (tinggi) kolam renang tersebut?",
+      opsi: ["4 m", "6 m", "7 m", "8 m"],
+      kunci: "6 m"
+    },
+    {
+      tanya: "8. Karton prakarya Siti berbentuk trapesium dengan sisi sejajar 24 cm dan 36 cm, serta tinggi 20 cm. Jika setengah bagian karton tersebut diwarnai biru, berapakah luas bagian yang berwarna biru?",
+      opsi: ["250 cm²", "300 cm²", "450 cm²", "600 cm²"],
+      kunci: "300 cm²"
+    },
+    {
+      tanya: "9. Ayah akan memasang keramik pada teras rumah berbentuk trapesium dengan sisi sejajar 4 m dan 6 m serta tinggi 3 m. Biaya pemasangan keramik Rp40.000 per m². Total biaya pemasangan adalah ....",
+      opsi: ["Rp400.000", "Rp500.000", "Rp600.000", "Rp1.200.000"],
+      kunci: "Rp600.000"
+    },
+    {
+      tanya: "10. Dua buah meja trapesium identik digabungkan membentuk jajargenjang. Setiap meja memiliki sisi sejajar 70 cm dan 110 cm serta tinggi 50 cm. Berapakah luas gabungan kedua meja tersebut?",
+      opsi: ["4.500 cm²", "6.000 cm²", "9.000 cm²", "18.000 cm²"],
+      kunci: "9.000 cm²"
+    }
+  ];
+
+  function renderEvaluasi() {
+    const container = document.getElementById("evaluasiContainer");
+    container.innerHTML = evaluasiData.map((item, idx) => `
+      <div class="quiz-item">
+        <p style="font-weight: 700;">${item.tanya}</p>
+        <div class="options-list">
+          ${item.opsi.map(opt => `
+            <label class="option-label">
+              <input type="radio" name="eval-${idx}" value="${opt}"> ${opt}
+            </label>
+          `).join("")}
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function selesaikanEvaluasi() {
+    let benar = 0;
+    let belumDijawab = 0;
+
+    evaluasiData.forEach((item, idx) => {
+      const selected = document.querySelector(`input[name="eval-${idx}"]:checked`);
+      if (!selected) {
+        belumDijawab++;
+      } else if (selected.value === item.kunci) {
+        benar++;
+      }
+    });
+
+    if (belumDijawab > 0) {
+      alert(`Masih ada ${belumDijawab} soal yang belum dijawab. Yuk lengkapi semua soal dulu!`);
+      return;
+    }
+
+    const salah = evaluasiData.length - benar;
+    const nilai = benar * 10;
+
+    let kategori = "";
+    let motivasi = "";
+    if (nilai >= 90) {
+      kategori = "Sangat Baik";
+      motivasi = "Luar biasa! Kamu sudah sangat mahir memahami konsep dan menyelesaikan soal cerita luas trapesium. Pertahankan prestasimu!";
+    } else if (nilai >= 80) {
+      kategori = "Baik";
+      motivasi = "Bagus sekali! Pemahamanmu tentang luas trapesium sudah kuat. Teliti lagi pada soal cerita bertingkat agar nilaimu 100!";
+    } else if (nilai >= 70) {
+      kategori = "Cukup";
+      motivasi = "Usaha yang baik! Coba pelajari kembali bagian Eksplorasi Visual dan Contoh Soal agar lebih mantap lagi.";
+    } else {
+      kategori = "Perlu Berlatih Kembali";
+      motivasi = "Jangan menyerah! Belajar matematika butuh latihan. Yuk baca kembali materi langkah demi langkah, lalu coba evaluasi lagi!";
+    }
+
+    document.getElementById("evaluasiFormArea").style.display = "none";
+    document.getElementById("evaluasiResultPanel").style.display = "block";
+
+    document.getElementById("resNamaKelas").textContent = `${siswa.nama} — Kelas ${siswa.kelas}`;
+    document.getElementById("resNilai").textContent = nilai;
+    document.getElementById("resKategori").textContent = `Kategori: ${kategori}`;
+    document.getElementById("resStatistik").textContent = `✅ Jawaban Benar: ${benar} | ❌ Jawaban Salah: ${salah}`;
+    document.getElementById("resMotivasi").textContent = motivasi;
+
+    kirimKeGoogleSheets({
+      nama: siswa.nama,
+      kelas: siswa.kelas,
+      benar: benar,
+      salah: salah,
+      skor: nilai,
+      kategori: kategori
+    });
+  }
+
+  function ulangiEvaluasi() {
+    document.querySelectorAll('#evaluasiContainer input[type="radio"]').forEach(r => r.checked = false);
+    document.getElementById("evaluasiResultPanel").style.display = "none";
+    document.getElementById("evaluasiFormArea").style.display = "block";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  // =========================================================================
+  // KIRIM DATA EVALUASI KE GOOGLE APPS SCRIPT -> GOOGLE SPREADSHEET
+  // =========================================================================
+  function kirimKeGoogleSheets(payload) {
+    const statusEl = document.getElementById("syncStatusText");
+
+    if (CONFIG.APPS_SCRIPT_WEB_APP_URL.includes("GANTI_DENGAN")) {
+      statusEl.innerHTML = "ℹ️ <em>Mode Offline: URL Google Apps Script belum dipasang oleh guru. Hasil tampil di layar.</em>";
+      return;
+    }
+
+    statusEl.textContent = "⏳ Sedang mengirim hasil evaluasi ke Google Spreadsheet guru...";
+
+    fetch(CONFIG.APPS_SCRIPT_WEB_APP_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    })
+    .then(() => {
+      statusEl.innerHTML = "✅ <strong>Tersimpan!</strong> Nilai evaluasi berhasil dicatat ke laporan guru.";
+    })
+    .catch(() => {
+      statusEl.innerHTML = "⚠️ Gagal terhubung ke server. Pastikan koneksi internet aktif atau tunjukkan layar ini ke guru.";
+    });
+  }
+
+  // Inisialisasi saat halaman pertama kali dimuat
+  renderContohSoal();
+  renderLatihan();
+  renderEvaluasi();
+  updateVisual();
+</script>
+</body>
+</html>
